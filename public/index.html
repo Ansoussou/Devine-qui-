@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#0d0d1a" />
+    <title>Qui est-ce ? 🌟</title>
+    <style>* { margin:0; padding:0; box-sizing:border-box; } body { background:#0d0d1a; }</style>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+    <script>
+      firebase.initializeApp({
+        apiKey:            "%REACT_APP_FIREBASE_API_KEY%",
+        authDomain:        "%REACT_APP_FIREBASE_AUTH_DOMAIN%",
+        databaseURL:       "%REACT_APP_FIREBASE_DATABASE_URL%",
+        projectId:         "%REACT_APP_FIREBASE_PROJECT_ID%",
+        storageBucket:     "%REACT_APP_FIREBASE_STORAGE_BUCKET%",
+        messagingSenderId: "%REACT_APP_FIREBASE_MESSAGING_SENDER_ID%",
+        appId:             "%REACT_APP_FIREBASE_APP_ID%",
+      });
+      window._db     = firebase.database();
+      window._fbRef  = (path) => firebase.database().ref(path);
+      window._fbSet  = (ref, val) => ref.set(val);
+      window._fbUpd  = (ref, val) => ref.update(val);
+      window._fbOn   = (ref, cb) => { ref.on('value', snap => cb(snap.val())); return ref; };
+      window._fbOff  = (ref) => ref.off();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
